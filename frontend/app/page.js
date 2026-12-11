@@ -240,7 +240,6 @@ export default function HomePage() {
 
         <section className="trust-strip">
           <div className="container trust-inner">
-            <span className="trust-label">CAPABILITIES IN MOTION</span>
             <div className="trust-marquee">
               <div className="trust-track">
                 {capabilities.map(([team, capability]) => (
