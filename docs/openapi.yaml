@@ -1,0 +1,138 @@
+openapi: 3.1.0
+info:
+  title: RicozContract API
+  version: 1.0.0
+  description: Starter REST API for RicozContract contract lifecycle management.
+servers:
+  - url: http://localhost:5000/api
+security:
+  - cookieAuth: []
+paths:
+  /health:
+    get:
+      security: []
+      summary: API health check
+      responses:
+        '200': { description: API is responding }
+  /auth/register:
+    post:
+      security: []
+      summary: Register an organization and its first administrator
+      responses:
+        '201': { description: Workspace created and session cookie set }
+        '400': { description: Invalid registration input }
+        '409': { description: Email already exists }
+  /auth/login:
+    post:
+      security: []
+      summary: Sign in
+      responses:
+        '200': { description: Authenticated user and redirect path }
+        '401': { description: Invalid credentials }
+  /auth/me:
+    get:
+      summary: Get current authenticated user
+      responses:
+        '200': { description: Current user }
+        '401': { description: Not authenticated }
+  /auth/logout:
+    post:
+      summary: Sign out
+      responses:
+        '200': { description: Session cookie cleared }
+  /dashboard/stats:
+    get:
+      summary: Get organization dashboard metrics
+      responses:
+        '200': { description: Aggregated organization metrics }
+  /contracts:
+    get:
+      summary: List and search contracts
+      parameters:
+        - in: query
+          name: search
+          schema: { type: string }
+        - in: query
+          name: status
+          schema: { type: string }
+        - in: query
+          name: page
+          schema: { type: integer, minimum: 1 }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100 }
+      responses:
+        '200': { description: Contract list }
+    post:
+      summary: Create a draft contract
+      responses:
+        '201': { description: Contract created }
+        '400': { description: Invalid contract fields }
+  /contracts/{contractId}:
+    parameters:
+      - in: path
+        name: contractId
+        required: true
+        schema: { type: string }
+    get:
+      summary: Get a contract
+      responses:
+        '200': { description: Contract detail }
+        '404': { description: Contract not found }
+    put:
+      summary: Update an eligible contract
+      responses:
+        '200': { description: Contract updated }
+        '409': { description: Contract is locked }
+    delete:
+      summary: Delete an eligible draft, negotiation, or rejected contract
+      responses:
+        '200': { description: Contract deleted }
+        '403': { description: Not allowed }
+  /contracts/{contractId}/submit:
+    post:
+      summary: Submit a contract for approval
+      parameters:
+        - in: path
+          name: contractId
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Approval tasks created }
+        '409': { description: No reviewer available or invalid transition }
+  /approvals:
+    get:
+      summary: List approval tasks
+      responses:
+        '200': { description: Approval tasks }
+  /approvals/{approvalId}/decision:
+    post:
+      summary: Approve, reject, or request changes
+      parameters:
+        - in: path
+          name: approvalId
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Approval decision recorded }
+        '409': { description: Task already decided }
+  /renewals:
+    get:
+      summary: List upcoming contract dates
+      responses:
+        '200': { description: Upcoming renewal list }
+  /users:
+    get:
+      summary: List organization members (administrator only)
+      responses:
+        '200': { description: Organization members }
+    post:
+      summary: Create an employee, legal manager, or approver account
+      responses:
+        '201': { description: User created }
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: rc_access
