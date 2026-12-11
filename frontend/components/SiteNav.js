@@ -99,6 +99,9 @@ export default function SiteNav() {
 
         <div className="nav-actions">
           <ThemeToggle compact />
+          <Link className="desktop-sign-in btn btn-ghost btn-small" href="/login">
+            Sign in
+          </Link>
         </div>
 
         <button

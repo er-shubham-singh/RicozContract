@@ -2963,6 +2963,7 @@ td small { color: var(--text-faint); margin-top: 3px; font-size: 11px; }
   .site-nav { height: 68px; justify-content: flex-start; gap: 4px; }
   .site-nav > .brand { margin-right: auto; }
   .nav-actions { gap: 4px; flex: 0 0 auto; }
+  .desktop-sign-in { display: none; }
   .site-links {
     position: fixed;
     top: 0;
